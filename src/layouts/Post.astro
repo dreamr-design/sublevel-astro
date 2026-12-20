@@ -1,0 +1,33 @@
+---
+import Base from './Base.astro';
+import { site } from '../site.config.mjs';
+import { url, postDate } from '../lib/helpers.mjs';
+
+const { post } = Astro.props;
+---
+<Base title={post.title} description={post.description}>
+<main id="main">
+    <article class="post">
+      <header class="page-head post-head">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Booth notes</p>
+          <h1>{post.title}</h1>
+          <p class="lead">{post.description}</p>
+          <p class="post-meta"><span>Sublevel Audio</span><span>{postDate(post.date)}</span></p>
+        </div>
+      </header>
+
+      <div class="wrap post-lead">
+        <img src={url('/assets/' + post.cover)} alt={post.alt} width="800" height="600">
+      </div>
+
+      <div class="wrap">
+        <div class="post-body">
+          <slot />
+        </div>
+        <a class="link-arrow post-back" href={url('/blog/')}>← Back to the blog</a>
+      </div>
+    </article>
+  </main>
+</Base>
